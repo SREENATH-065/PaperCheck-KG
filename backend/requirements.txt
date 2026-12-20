@@ -1,0 +1,21 @@
+# Core API
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+pydantic>=2.8.0
+pydantic-settings>=2.4.0
+python-dotenv>=1.0.1
+
+# PDF Parsing
+pymupdf>=1.24.0
+
+# Knowledge Graph Database
+neo4j>=5.24.0
+
+# LLM Structured Outputs (Groq API)
+requests>=2.32.0
+
+# Optional heavy ML dependencies (uncomment for neural embeddings):
+# sentence-transformers>=3.0.0
+# torch>=2.2.0
+numpy>=1.26.0

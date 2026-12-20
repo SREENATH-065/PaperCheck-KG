@@ -1,0 +1,15 @@
+# Secrets & local runtime config (never commit!)
+.env
+.env.local
+backend/.env
+backend/data/runtime_settings.json
+backend/data/papercheck.db
+backend/data/uploads/
+
+# Dependencies & build outputs
+venv/
+__pycache__/
+*.pyc
+node_modules/
+frontend/dist/
+.DS_Store

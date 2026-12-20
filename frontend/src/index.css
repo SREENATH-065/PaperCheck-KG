@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+:root {
+  /* Claude-inspired Warm Light Editorial Palette */
+  --bg: #faf9f5;
+  --bg-subtle: #f3f1ea;
+  --surface: #ffffff;
+  --surface-hover: #f7f5f0;
+  --border: #e5e1d8;
+  --border-strong: #d4cfc3;
+
+  --text-primary: #1f1e1d;
+  --text-secondary: #5c5952;
+  --text-muted: #8a867c;
+
+  --accent: #c15f3c;
+  --accent-hover: #a64d2e;
+  --accent-soft: #f7ebe5;
+  --accent-ink: #ffffff;
+
+  --verified: #2b7a53;
+  --verified-soft: #e7f4ed;
+  --pending: #b27814;
+  --pending-soft: #fbf3e0;
+  --flagged: #b83a3a;
+  --flagged-soft: #faeaea;
+
+  /* Entity colors (harmonized editorial palette) */
+  --node-paper: #5c6f82;
+  --node-author: #8b6a94;
+  --node-method: #c15f3c;
+  --node-dataset: #2b7a53;
+  --node-metric: #b27814;
+
+  --shadow-sm: 0 1px 2px rgba(31, 30, 29, 0.04), 0 1px 1px rgba(31, 30, 29, 0.02);
+  --shadow-md: 0 6px 20px rgba(31, 30, 29, 0.06), 0 1px 3px rgba(31, 30, 29, 0.04);
+}
+
+.dark {
+  /* Claude-inspired Warm Dark Editorial Palette */
+  --bg: #181715;
+  --bg-subtle: #1f1e1b;
+  --surface: #24221f;
+  --surface-hover: #2d2a26;
+  --border: #35322c;
+  --border-strong: #46423a;
+
+  --text-primary: #eceae3;
+  --text-secondary: #b1ada2;
+  --text-muted: #7f7b72;
+
+  --accent: #d97757;
+  --accent-hover: #e58b6d;
+  --accent-soft: #35241e;
+  --accent-ink: #181715;
+
+  --verified: #5cb88a;
+  --verified-soft: #1c2e25;
+  --pending: #e0ad48;
+  --pending-soft: #302819;
+  --flagged: #e36c6c;
+  --flagged-soft: #331e1e;
+
+  --node-paper: #7d96ae;
+  --node-author: #b392bc;
+  --node-method: #d97757;
+  --node-dataset: #5cb88a;
+  --node-metric: #e0ad48;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.font-serif {
+  font-family: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Editorial scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+@keyframes tickerScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 42s linear infinite;
+}
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle paper grain background utility */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.input-editorial {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.input-editorial:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: 10px;
+  font-weight: 500;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+input[type="range"] {
+  accent-color: var(--accent);
+}

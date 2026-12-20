@@ -1,0 +1,1 @@
+"""PaperCheck KG backend package."""

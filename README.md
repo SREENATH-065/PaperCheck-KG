@@ -4,7 +4,6 @@
 
 An end-user research platform with a Claude-inspired editorial UI (`React + TypeScript + Vite + Tailwind + Cytoscape.js`) and a `FastAPI` backend powered by **Neo4j Aura Free** (with automatic local SQLite fallback) and **Groq (`openai/gpt-oss-120b`)**.
 
-Users never need to enter API keys or database links — you configure those once on the server (`.env` or cloud host dashboard), and researchers simply open one URL to import PDFs, search arXiv live, inspect quoted evidence, resolve contradictions, and export verified tables.
 
 ---
 
@@ -44,30 +43,7 @@ For frontend hot-reload during development, run `npm run dev` inside `frontend/`
 
 ---
 
-## Deploy to the Web (Recommended: Render / Railway with Docker)
 
-Vercel is great for static frontends, **but this app includes a Python FastAPI backend (PyMuPDF + Neo4j driver + Groq)**. The cleanest free deployment is **one Docker service on Render or Railway** — it builds the React frontend and serves both UI and API from a single HTTPS URL:
-
-### Option A — Render (Free, 1 Blueprint)
-1. Push this repo to GitHub (`.env` is gitignored so your secrets stay safe).
-2. In Render, click **New → Blueprint** and select the repo (uses [`render.yaml`](render.yaml) and [`Dockerfile`](Dockerfile)).
-3. Fill in your environment variables in the Render dashboard:
-   - `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD`, `NEO4J_DATABASE`
-   - `GROQ_API_KEY` (and `GROQ_MODEL=openai/gpt-oss-120b`)
-4. Deploy — share the generated `https://papercheck-kg.onrender.com` link with anyone.
-
-### Option B — Local Docker
-```powershell
-docker build -t papercheck-kg .
-docker run -p 8000:8000 --env-file .env papercheck-kg
-```
-
-### Option C — Vercel Frontend + Render Backend (Split)
-If you specifically want the UI on Vercel:
-1. Deploy the backend on Render/Railway.
-2. In Vercel, set Root Directory to `frontend` and add a rewrite in `frontend/vercel.json` pointing `/api/*` to your Render backend URL.
-
----
 
 ## Architecture
 

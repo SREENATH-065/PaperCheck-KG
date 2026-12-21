@@ -2,7 +2,7 @@
 
 **Verified Research Paper Knowledge Graph Platform**
 
-An end-user research platform with a Claude-inspired editorial UI (`React + TypeScript + Vite + Tailwind + Cytoscape.js`) and a `FastAPI` backend powered by **Neo4j Aura Free** (with automatic local SQLite fallback) and **Groq (`openai/gpt-oss-120b`)**.
+An end-user research platform with an editorial UI (`React + TypeScript + Vite + Tailwind + Cytoscape.js`) and a `FastAPI` backend powered by **Neo4j Aura Free** (with automatic local SQLite fallback) and **Groq (`openai/gpt-oss-120b`)**.
 
 
 ---
@@ -55,4 +55,4 @@ For frontend hot-reload during development, run `npm run dev` inside `frontend/`
 - `backend/app/services/verifier.py` — Quote grounding, confidence gating & contradiction detection
 - `backend/app/services/query_service.py` — 5 multi-hop presets, Groq NL-to-Cypher & plain-English answer synthesis
 - `backend/app/api/export.py` — CSV & JSON download endpoints
-- `frontend/src/pages/` — 5 Claude-inspired editorial screens (light + dark mode)
+- `frontend/src/pages/` — 5 editorial screens (light + dark mode)
